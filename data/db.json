@@ -8,10 +8,33 @@
       "description": "A young boy disappears, and his friends, mother, and the town's police chief search for answers as supernatural events begin to surface in Hawkins.",
       "releaseDate": "2016-07-15",
       "ratings": [
-        3,
+        5,
+        4,
+        5,
+        5,
+        5,
+        5,
+        5,
         5,
         1,
-        3
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        5,
+        5,
+        5,
+        5,
+        1,
+        5
       ]
     },
     {
@@ -32,7 +55,9 @@
       "title": "Chapter Three: Holly, Jolly",
       "description": "Joyce becomes convinced Will is communicating through the lights, and Nancy discovers something disturbing in Jonathan's photos.",
       "releaseDate": "2016-07-15",
-      "ratings": []
+      "ratings": [
+        5
+      ]
     },
     {
       "id": "4",
@@ -41,7 +66,9 @@
       "title": "Chapter Four: The Body",
       "description": "A body claimed to be Will’s is found, but not everyone believes it. Hopper grows suspicious of the lab.",
       "releaseDate": "2016-07-15",
-      "ratings": []
+      "ratings": [
+        5
+      ]
     },
     {
       "id": "5",
@@ -51,6 +78,7 @@
       "description": "The boys learn about alternate dimensions as Hopper breaks into the lab to uncover hidden secrets.",
       "releaseDate": "2016-07-15",
       "ratings": [
+        5,
         5
       ]
     },
@@ -61,7 +89,9 @@
       "title": "Chapter Six: The Monster",
       "description": "Jonathan and Nancy team up to track the monster, while Eleven struggles with her memories of the lab.",
       "releaseDate": "2016-07-15",
-      "ratings": []
+      "ratings": [
+        5
+      ]
     },
     {
       "id": "7",
@@ -93,7 +123,9 @@
         5,
         5,
         5,
-        5
+        5,
+        5,
+        3
       ]
     },
     {
@@ -112,7 +144,9 @@
       "title": "Chapter Three: The Pollywog",
       "description": "Dustin finds a strange creature and keeps it as a pet; Will’s connection to the Upside Down deepens dangerously.",
       "releaseDate": "2017-10-27",
-      "ratings": []
+      "ratings": [
+        5
+      ]
     },
     {
       "id": "12",
@@ -166,7 +200,9 @@
       "title": "Chapter Nine: The Gate",
       "description": "Eleven attempts to close the gate as the group battles growing danger from the Upside Down.",
       "releaseDate": "2017-10-27",
-      "ratings": []
+      "ratings": [
+        5
+      ]
     },
     {
       "id": "18",
@@ -244,7 +280,9 @@
       "title": "Chapter Eight: The Battle of Starcourt",
       "description": "A climactic battle erupts in Starcourt Mall; Eleven faces loss and the group confronts massive sacrifice.",
       "releaseDate": "2019-07-04",
-      "ratings": []
+      "ratings": [
+        5
+      ]
     },
     {
       "id": "26",

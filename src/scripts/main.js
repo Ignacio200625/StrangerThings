@@ -1,4 +1,5 @@
 import { renderCharacterList, renderCharacterDetail } from "./app.js";
+import "../scss/style.scss";
 
 // DOM references
 const searchInput = document.getElementById("searchInput");

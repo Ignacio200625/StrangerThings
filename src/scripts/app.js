@@ -59,9 +59,14 @@ export async function renderCharacterDetail(id) {
   app.innerHTML = `
     <div class="character-detail">
       <button id="backBtn">⬅ Back</button>
-      <h2>${character.name}</h2>
+   
+      <div class="row">
+      <div class="col-50">
+         <h2>${character.name}</h2>
       <img src="${character.photo}" alt="${character.name}" />
-      <p><strong>BirthDate:</strong> ${character.born}</p>
+      <p><strong>BirthDate </strong> ${character.born}</p>
+      </div>
+      <div class="col-50">
       <h1>Episodes</h1>
       <ul>
         ${character.appearsInEpisodes
@@ -72,6 +77,9 @@ export async function renderCharacterDetail(id) {
           })
           .join("")}
       </ul>
+      </div>
+    </div>
+      
     </div>
   `;
 
@@ -96,15 +104,21 @@ export async function renderEpisodeDetail(id) {
 
   const episode = await getEpisodeById(id);
 
+  const avg = averageRating(); // devuelve número
+  const avgText = !isNaN(avg) ? avg.toFixed(2) : "Sin valoraciones";
+
   app.innerHTML = `
-    <div class="episode-detail">
-      <button id="backBtn">⬅ Back</button>
-      <h2>${episode.title}</h2>
-      <p><strong>Season:</strong> ${episode.season}</p>
-      <p><strong>Episode:</strong> ${episode.episode}</p>
-      <p><strong>Air date:</strong> ${episode.releaseDate}</p>
-      <h3>Rate this episode</h3>
-      <p><strong>Description:</strong>${episode.description}</p>
+   
+    <div class="detail-modal">
+    <div class="detail-content">
+     <div id="confirmacion"></div>
+      <button id="backBtn" class="close-btn">⬅ Back</button>
+      <h2 >${episode.title}</h2>
+      <p><strong>Season</strong> ${episode.season}</p>
+      <p><strong>Episode</strong> ${episode.episode}</p>
+      <p><strong>Air date</strong> ${episode.releaseDate}</p>
+      <p><strong>Description</strong>${episode.description}</p>
+      <p><strong>Rate the episode</strong></p>      
       <div id="star-rating" class="stars">
   <span > <i data-value="1" class="fa fa-star" aria-hidden="true"></i></span>
   <span > <i data-value="2" class="fa fa-star" aria-hidden="true"></i></span>
@@ -112,10 +126,10 @@ export async function renderEpisodeDetail(id) {
   <span > <i data-value="4" class="fa fa-star" aria-hidden="true"></i></span>
   <span > <i data-value="5" class="fa fa-star" aria-hidden="true"></i></span>
 </div>
-      <h4>Media</h4>
+      <p><strong>Media</strong></p>
       <div id="average"></div>
-      <p id="ratingMessage"></p>
-    </div>
+      <span>(${avgText})</span>
+    </div></div>
      
   `;
 
@@ -146,6 +160,8 @@ export async function renderEpisodeDetail(id) {
       try {
         const updatedEpisode = await rateEpisode(episode.id, stars);
         console.log("Episode updated:", updatedEpisode);
+        await renderEpisodeDetail(episode.id);
+        mostrarMensajeStrangerThings("Added valoration");
       } catch (error) {
         console.error(error);
       }
@@ -187,4 +203,24 @@ export async function renderEpisodeDetail(id) {
   }
 
   showsAverage();
+}
+
+function mostrarMensajeStrangerThings(mensaje) {
+  const cont = document.getElementById("confirmacion");
+
+  if (!cont) {
+    console.error("No existe el contenedor #confirmacion");
+    return;
+  }
+
+  // we introduce the message
+  cont.innerHTML = `<p class="st-msg">${mensaje}</p>`;
+
+  cont.classList.add("stranger-box");
+
+  // Remove message after 10 seconds
+  setTimeout(() => {
+    cont.innerHTML = "";
+    cont.classList.remove("stranger-box");
+  }, 1500); //1.5 seconds
 }
